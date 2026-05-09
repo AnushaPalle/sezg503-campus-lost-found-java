@@ -1,0 +1,24 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: auth-service
+          uri: http://auth-service:8081
+          predicates:
+            - Path=/auth/**
+        - id: item-service
+          uri: http://item-service:8082
+          predicates:
+            - Path=/items/**
+        - id: claim-service
+          uri: http://claim-service:8083
+          predicates:
+            - Path=/claims/**
